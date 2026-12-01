@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>BOXING CHAMPIONS EPO 170</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand">BOXING <span>CHAMPIONS</span><small>EPO 170</small></div>
+      <button id="exitBtn" class="ghost" type="button">Salir</button>
+    </header>
+
+    <section id="loginScreen" class="screen active">
+      <div class="hero">
+        <p class="eyebrow">EL CAMINO AL CAMPEONATO</p>
+        <h1>BOXING<br><em>CHAMPIONS</em></h1>
+        <p class="subtitle">Entrena. Compite. Conviértete en campeón.</p>
+      </div>
+      <div class="panel">
+        <label for="username">Nombre de usuario</label>
+        <input id="username" maxlength="18" placeholder="Escribe tu apodo">
+        <button id="localLogin" class="primary">Entrar al juego</button>
+        <button id="googleLogin" class="secondary">Continuar con Google</button>
+        <p class="note">El acceso con Google se activa al configurar Firebase. No escribas tu contraseña aquí.</p>
+      </div>
+    </section>
+
+    <section id="characterScreen" class="screen">
+      <div class="section-heading"><p class="eyebrow">PASO 02</p><h2>Elige tu boxeador</h2></div>
+      <div class="fighter-layout">
+        <div class="fighter-preview">
+          <div id="fighterCanvas" aria-label="Vista previa 3D del boxeador"></div>
+          <p id="fighterName" class="fighter-name">ROOKIE ROJO</p>
+        </div>
+        <div class="custom-panel">
+          <label for="fighterSelect">Personaje</label>
+          <select id="fighterSelect">
+            <option value="red">Rookie rojo</option>
+            <option value="blue">Rookie azul</option>
+            <option value="gold">Campeón dorado</option>
+            <option value="white">Guerrero blanco</option>
+          </select>
+          <label for="shortsSelect">Vestimenta</label>
+          <select id="shortsSelect">
+            <option value="classic">Clásica</option>
+            <option value="pro">Profesional</option>
+            <option value="champ">Campeón</option>
+          </select>
+          <label for="glovesSelect">Guantes</label>
+          <select id="glovesSelect">
+            <option value="match">A juego</option>
+            <option value="black">Negros</option>
+            <option value="white">Blancos</option>
+          </select>
+          <button id="saveCharacter" class="primary">Guardar personaje</button>
+        </div>
+      </div>
+      <button id="toMenu" class="secondary">Continuar</button>
+    </section>
+
+    <section id="menuScreen" class="screen">
+      <div class="section-heading"><p class="eyebrow">BIENVENIDO AL RING</p><h2 id="welcomeTitle">Hola, campeón</h2></div>
+      <div class="menu-grid">
+        <button class="menu-card" id="playBtn"><b>COMBATE</b><span>Jugar el siguiente nivel</span></button>
+        <button class="menu-card" id="levelsBtn"><b>100 NIVELES</b><span>Ver campeonato</span></button>
+        <button class="menu-card" id="onlineBtn"><b>MULTIJUGADOR</b><span>Combate por Internet</span></button>
+        <button class="menu-card" id="profileBtn"><b>MI PROGRESO</b><span>Ver tus avances</span></button>
+      </div>
+      <p class="save-status" id="saveStatus">Progreso guardado en este dispositivo.</p>
+    </section>
+
+    <section id="levelsScreen" class="screen">
+      <div class="section-heading"><p class="eyebrow">EL CAMINO DEL CAMPEÓN</p><h2>Seleccionar nivel</h2></div>
+      <p id="levelSummary" class="subtitle"></p>
+      <div id="levelGrid" class="level-grid"></div>
+      <button class="secondary backMenu">Volver al menú</button>
+    </section>
+
+    <section id="fightScreen" class="screen">
+      <div class="fight-head"><div><small>NIVEL</small><strong id="fightLevel">1</strong></div><div class="round-label">ROUND 1</div><div><small>RIVAL</small><strong>CPU</strong></div></div>
+      <div id="arenaCanvas" class="arena"></div>
+      <div class="health-row">
+        <div class="health-box"><span>TÚ</span><div class="health"><i id="playerHealth"></i></div></div>
+        <div class="health-box"><span>RIVAL</span><div class="health"><i id="opponentHealth"></i></div></div>
+      </div>
+      <div class="controls">
+        <button id="guardBtn" class="control">DEFENSA</button>
+        <button id="punchBtn" class="control punch">GOLPE</button>
+      </div>
+      <p id="fightMessage" class="note">Pulsa GOLPE para comenzar. Es una simulación arcade.</p>
+      <button id="finishFight" class="secondary">Abandonar combate</button>
+    </section>
+
+    <section id="onlineScreen" class="screen">
+      <div class="section-heading"><p class="eyebrow">COMBATE EN LÍNEA</p><h2>Multijugador</h2></div>
+      <div class="panel">
+        <p>La sala online necesita conectar el proyecto con Firebase y activar Firestore. Esta primera versión prepara la pantalla; todavía no empareja jugadores reales.</p>
+        <label for="roomCode">Código de sala</label>
+        <input id="roomCode" placeholder="Ej. EPO170">
+        <button id="createRoom" class="primary">Crear sala (próxima fase)</button>
+        <button id="joinRoom" class="secondary">Unirme a una sala (próxima fase)</button>
+      </div>
+      <button class="secondary backMenu">Volver al menú</button>
+    </section>
+
+    <section id="profileScreen" class="screen">
+      <div class="section-heading"><p class="eyebrow">TU CARRERA</p><h2>Mi progreso</h2></div>
+      <div class="panel stats">
+        <p>Usuario <strong id="profileUser">—</strong></p>
+        <p>Nivel desbloqueado <strong id="profileLevel">1 / 100</strong></p>
+        <p>Combates ganados <strong id="profileWins">0</strong></p>
+        <p>Personaje <strong id="profileFighter">Rookie rojo</strong></p>
+      </div>
+      <button id="resetProgress" class="danger">Reiniciar progreso</button>
+      <button class="secondary backMenu">Volver al menú</button>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <p class="eyebrow">RESULTADO DEL COMBATE</p><h2 id="resultTitle">¡Victoria!</h2>
+        <p id="resultText">Has avanzado al siguiente nivel.</p>
+        <button id="nextLevel" class="primary">Continuar</button>
+        <button class="secondary backMenu">Menú principal</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

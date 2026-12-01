@@ -1,0 +1,10 @@
+{
+  "name": "BOXING CHAMPIONS EPO 170",
+  "short_name": "BOXING EPO170",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#111111",
+  "orientation": "portrait",
+  "icons": []
+}
